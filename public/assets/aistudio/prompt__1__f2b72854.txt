@@ -1,0 +1,111 @@
+Context:
+We are developing a modern online grocery shopping application name as "GRAMA MART"-it is an online grocery application that connects local customers with multiple general stores through one platform!
+It is based on mobile application platform and it is mainly designed for the customers , they view available products and can buy their groceries
+Customers need to visit shops to buy their products even they don't know the product is available or not. This application help the customer to see whether the product is available or not in their current location only and also help to the shop owners to compete with online platforms.
+
+
+Requirements:
+Proper HTML document structure.
+
+Page title.
+Grama mart
+
+Header and navigation.
+1.Home page	
+2.Website Name & logo	
+3.Search Bar	
+4.Location Selector	
+5.Language Selector	
+6.Login Button	
+7.user Button	
+8.Profile Icon		
+9.Notification Icon
+10.registration button
+   customer registration and shopkeeper registration.	
+
+Home page side panel
+1. My Account
+2. 
+3. My Wishlist
+4. My Cart
+5. Nearby Shops
+6. Grocery Categories
+7. Special Offers
+8. Help & Support
+9. Logout
+10.Rating and review
+
+Main content section.
+1. Welcome to Grama Mart
+2. Find Your Location
+3. Search Your Daily Essentials
+4. Explore Grocery Categories
+5. Nearby Grocery Shops
+6. Best Deals & Special Offers
+7. Available Products Near You
+8. What Our Customers Say
+9. Customer Support & Help
+10.categories
+11.out of stock
+ 
+Forms and buttons where required.
+Provide forms wherever required.
+Add appropriate buttons for user interactions.
+Include search forms and search buttons.
+Include location selection buttons.
+Add category selection buttons.
+Add Add to Cart buttons.
+Add View Details buttons.
+Add Login and Register buttons.
+Add Contact and Help buttons.
+
+Footer section.
+1.Home 
+2.categories
+3.my cart
+
+Links to CSS and JavaScript files.
+
+
+Use HTML standards.
+Use standard HTML5 structure.
+Use semantic HTML elements.
+Create simple and user-friendly web pages.Create simple and user-friendly web pages.
+
+Use a green, yellow, and white colour theme.
+
+Provide clear navigation menus.
+Provide clear navigation menus.
+Make navigation easy for customers.
+Include links to important pages.
+
+
+Make the website responsive for mobile and computer screens.
+Make the website responsive for mobile screens.
+Make the website responsive for computer screens.
+Ensure the layout adjusts to different screen sizes.
+
+Display product images, names, prices, and availability.
+
+Provide Kannada, English and  Hindi language options.
+
+Maintain a consistent design across all modules.
+
+fetch shops name ,images as per our location
+
+make the different home page for customer and shopkeeper and shopkeeper allow to add their products and inform about their stock and set there updates price.
+
+Style/Scope:
+1.Design Style: Modern, simple and attractive.
+2. Colour Style: green, yellow and white.
+3. Font Style: Clear and readable fonts.
+4. Layout Style: Proper arrangement of menus, buttons, images and content.
+5. Writing Style: Simple, professional and easy-to-understand English.
+6. UI Style: User-friendly interface with clear icons and easy navigation.
+
+
+Instruction:
+Based on my requirement create HTML file.
+
+Purpose:
+This html file will act as reference file for google AI studio during program instruction.

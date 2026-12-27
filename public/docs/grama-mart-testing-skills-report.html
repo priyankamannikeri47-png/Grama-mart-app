@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grama Mart — Verified Before &amp; After Testing Skills Report</title>
+  <style>
+    @page { size: A4; margin: 12mm 13mm 13mm 13mm; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      color: #1F2937;
+      background: #F3F4F6;
+      margin: 0;
+      padding: 18px 12px;
+      line-height: 1.38;
+      font-size: 10.3px;
+    }
+    .toolbar {
+      max-width: 820px;
+      margin: 0 auto 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      padding: 9px 14px;
+    }
+    .toolbar p { margin: 0; font-size: 12px; color: #4B5563; }
+    .print-btn {
+      background: #0C831F;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .print-btn:hover { background: #096818; }
+    .page {
+      max-width: 820px;
+      margin: 0 auto 16px;
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+      padding: 22px 28px 20px;
+    }
+    .doc-header {
+      text-align: center;
+      border-bottom: 2px solid #0C831F;
+      padding-bottom: 8px;
+      margin-bottom: 11px;
+    }
+    .brand { font-size: 22px; font-weight: 800; color: #0C831F; margin: 0; letter-spacing: 0.4px; }
+    .subtitle { font-size: 11.8px; font-weight: 700; color: #1F2937; margin: 3px 0 2px; }
+    .meta { font-size: 9.8px; color: #6B7280; margin: 0; }
+    h2 { font-size: 11.6px; font-weight: 800; color: #0C831F; margin: 10px 0 4px; }
+    p { margin: 0 0 5px; }
+    ul { margin: 3px 0 5px 16px; padding: 0; }
+    li { margin-bottom: 2.5px; }
+    table { width: 100%; border-collapse: collapse; margin: 4px 0 7px; font-size: 9.5px; }
+    th {
+      background: #0C831F;
+      color: #FFFFFF;
+      text-align: left;
+      padding: 4.5px 6px;
+      font-weight: 700;
+      border: 1px solid #096818;
+    }
+    td { padding: 4px 6px; border: 1px solid #D1D5DB; vertical-align: top; }
+    tr:nth-child(even) td { background: #F9FBF9; }
+    .center { text-align: center; }
+    .badge { display: inline-block; font-size: 8.6px; font-weight: 700; padding: 1.5px 5px; border-radius: 4px; white-space: nowrap; }
+    .b-pass { background: #DCFCE7; color: #166534; }
+    .b-warn { background: #FFEDD5; color: #9A3412; }
+    .b-fail { background: #FEE2E2; color: #991B1B; }
+    .b-plan { background: #F3F4F6; color: #374151; }
+    .callout {
+      background: #FFF7ED;
+      border-left: 3px solid #F97316;
+      padding: 5px 9px;
+      border-radius: 0 5px 5px 0;
+      font-size: 9.4px;
+      color: #7C2D12;
+      margin: 5px 0 7px;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
+    .card { border: 1px solid #E5E7EB; border-radius: 6px; padding: 6px 9px; background: #FCFDFC; font-size: 9.5px; }
+    .card strong { color: #0C831F; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9px; background: #F3F4F6; padding: 0.5px 3px; border-radius: 3px; }
+    .footer {
+      margin-top: 10px;
+      padding-top: 5px;
+      border-top: 1px solid #E5E7EB;
+      text-align: center;
+      font-size: 9px;
+      color: #6B7280;
+    }
+    @media print {
+      body { background: #FFFFFF; padding: 0; font-size: 9.8px; }
+      .toolbar { display: none; }
+      .page { border: none; box-shadow: none; margin: 0; padding: 0; max-width: 100%; page-break-after: always; }
+      .page:last-of-type { page-break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <p><strong>Grama Mart Verified Report</strong> — Evidence-backed 2-page print-ready edition (27 December 2026).</p>
+    <button type="button" class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+
+  <!-- PAGE 1 -->
+  <section class="page">
+    <header class="doc-header">
+      <h1 class="brand">GRAMA MART</h1>
+      <p class="subtitle">BEFORE AND AFTER – TESTING SKILLS IMPROVEMENT DOCUMENT</p>
+      <p class="meta">Verified Repository Report | 27 December 2026 | React 19 · Vite 8 · TypeScript · Tailwind CSS v4 · Express 4 · Firebase · Gemini AI</p>
+    </header>
+
+    <h2>1. Introduction</h2>
+    <p><strong>Grama Mart</strong> is a hyperlocal grocery marketplace connecting customers with nearby stores in Gokak, Karnataka. It provides the main storefront, dual voice/chat AI shopping assistant, automatic Indian festival banners, and role-based <strong>Customer Desktop</strong>, <strong>Shopkeeper Desktop</strong>, and <strong>Admin Panel</strong> workspaces backed by <strong>Firebase Authentication</strong> and <strong>Firebase Firestore</strong>.</p>
+    <p>All stack details and test execution counts below are verified directly against repository files and fresh test runs on <strong>27 December 2026</strong>.</p>
+
+    <h2>2. Verified Technology Stack</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 24%;">Layer</th>
+          <th style="width: 34%;">Technology</th>
+          <th>Repository Evidence</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Frontend UI</td><td>React 19 &amp; TypeScript</td><td><code>react ^19.0.1</code>, <code>typescript ^7.0.2</code> (<code>package.json</code>)</td></tr>
+        <tr><td>Build &amp; Styling</td><td>Vite 8 &amp; Tailwind CSS v4</td><td><code>vite ^8.3.0</code>, <code>@tailwindcss/vite ^4.3.3</code></td></tr>
+        <tr><td>Backend Server</td><td>Express 4 on Node.js 22</td><td><code>express ^4.21.2</code>, <code>@types/node ^22.14.0</code> (<code>server.ts</code>)</td></tr>
+        <tr><td>Database &amp; Auth</td><td>Firebase Firestore &amp; Auth</td><td><code>firebase ^13.5.1</code>, <code>firestore.rules</code>, <code>firebase-blueprint.json</code></td></tr>
+        <tr><td>Maps &amp; Charts</td><td>Google Maps Platform &amp; Recharts</td><td><code>@vis.gl/react-google-maps</code>, <code>leaflet</code>, <code>recharts</code></td></tr>
+        <tr><td>AI Integration</td><td>Gemini Interactions API</td><td><code>@google/genai ^2.4.0</code> (<code>metadata.json</code>, <code>server.ts</code>)</td></tr>
+        <tr><td>E2E / API / Security</td><td>Playwright &amp; Zod 4</td><td><code>@playwright/test ^1.66.1</code>, <code>zod ^4.6.7</code> (<code>playwright.config.ts</code>)</td></tr>
+        <tr><td>Unit Testing</td><td>Vitest</td><td><code>vitest ^5.1.2</code> (<code>vitest.config.ts</code>, <code>src/__tests__/</code>)</td></tr>
+        <tr><td>Rules Static Check</td><td>ESLint Security Rules Plugin</td><td><code>@firebase/eslint-plugin-security-rules ^0.0.2</code> (<code>eslint.config.js</code>)</td></tr>
+        <tr><td>CI/CD &amp; Load Scripts</td><td>GitHub Actions &amp; k6</td><td><code>.github/workflows/qa-pipeline.yml</code>, <code>load-tests/*.js</code></td></tr>
+      </tbody>
+    </table>
+
+    <h2>3. Before Changes – Initial Selection (6 Areas)</h2>
+    <table>
+      <thead>
+        <tr><th style="width: 6%;">No.</th><th style="width: 28%;">Initial Area</th><th>Original Purpose</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>Playwright</td><td>Browser automation and end-to-end testing</td></tr>
+        <tr><td>2</td><td>Code Review</td><td>Review code quality, logic, and maintainability</td></tr>
+        <tr><td>3</td><td>API Testing</td><td>Validate backend endpoints and error handling</td></tr>
+        <tr><td>4</td><td>Static Analysis / Security</td><td>Identify insecure coding patterns and rule issues</td></tr>
+        <tr><td>5</td><td>Vitest</td><td>Unit and component testing</td></tr>
+        <tr><td>6</td><td>k6</td><td>Performance and load testing</td></tr>
+      </tbody>
+    </table>
+
+    <h2>4. Gaps Identified in the Initial Selection</h2>
+    <ul>
+      <li><strong>Database integrity &amp; isolation missing:</strong> Firestore schema rules, atomic stock decrements, and per-shop isolation needed a dedicated area.</li>
+      <li><strong>Payment workflow missing:</strong> <code>Cash on Delivery</code>, <code>UPI</code>, <code>Card</code>, and <code>Online Payment</code> states (<code>Pending</code>/<code>Paid</code>) needed explicit mock/sandbox coverage.</li>
+      <li><strong>Accessibility missing:</strong> Keyboard navigation, modal close <code>aria-label</code> controls, focus visibility, and contrast were not tracked separately.</li>
+      <li><strong>Tools vs. AI Agent Skills conflation:</strong> Frameworks (Playwright, Vitest, k6) are distinct from <code>SKILL.md</code> instruction packages.</li>
+      <li><strong>Role mapping incomplete:</strong> Coverage needed explicit mapping to Customer, Shopkeeper, Admin, and planned Delivery workflows.</li>
+    </ul>
+
+    <h2>5. Changes Made – Expanded 9-Area Testing Plan (After)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 4%;">No.</th>
+          <th style="width: 25%;">Testing Area / Tool</th>
+          <th style="width: 43%;">Purpose in Grama Mart</th>
+          <th style="width: 28%;">Status (27 Dec 2026)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td><strong>Playwright (E2E)</strong></td><td>Desktop &amp; mobile flows across storefront, cart &amp; portals</td><td><span class="badge b-pass">15 Desktop · 17 Mobile</span></td></tr>
+        <tr><td>2</td><td><strong>Code Review &amp; Type-Check</strong></td><td>TypeScript checking &amp; architecture/logic review</td><td><span class="badge b-pass">Pass</span> <code>tsc --noEmit</code></td></tr>
+        <tr><td>3</td><td><strong>API (Playwright + Zod 4)</strong></td><td><code>/api/health</code>, <code>/api/assistant</code>, schemas &amp; errors</td><td><span class="badge b-pass">28/28 Passed</span></td></tr>
+        <tr><td>4</td><td><strong>Security &amp; Static Analysis</strong></td><td>OWASP/LLM Top 10, traversal, Firestore lint, CI Semgrep</td><td><span class="badge b-pass">5/5 Sec</span> · <span class="badge b-warn">CI Semgrep</span></td></tr>
+        <tr><td>5</td><td><strong>Vitest (Unit)</strong></td><td>Catalog, festival calendar &amp; assistant security helpers</td><td><span class="badge b-pass">42/42 Passed</span></td></tr>
+        <tr><td>6</td><td><strong>Performance (CWV &amp; k6)</strong></td><td>Playwright LCP/CLS check &amp; k6 load/soak/spike scripts</td><td><span class="badge b-fail">1 Timeout</span> · <span class="badge b-warn">k6 CI</span></td></tr>
+        <tr><td>7</td><td><strong>Database (Firestore)</strong></td><td>Rules, atomic stock decrements &amp; shop isolation</td><td><span class="badge b-pass">Rules Deployed</span> · <span class="badge b-plan">Emulator</span></td></tr>
+        <tr><td>8</td><td><strong>Payment Testing</strong></td><td>COD / UPI / Card / Online Payment status checks</td><td><span class="badge b-plan">Sandbox Suite Planned</span></td></tr>
+        <tr><td>9</td><td><strong>Accessibility</strong></td><td>Keyboard focus, modal <code>aria-label</code>, labels &amp; contrast</td><td><span class="badge b-warn">Partial</span> Manual / ARIA</td></tr>
+      </tbody>
+    </table>
+
+    <div class="footer">Grama Mart | Verified Before &amp; After Testing Skills Report | Page 1 of 2</div>
+  </section>
+
+  <!-- PAGE 2 -->
+  <section class="page">
+    <h2>6. Verified Test Execution Results (27 December 2026)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 26%;">Suite / Verification</th>
+          <th style="width: 28%;">Command / Config</th>
+          <th class="center" style="width: 9%;">Pass</th>
+          <th class="center" style="width: 8%;">Fail</th>
+          <th class="center" style="width: 8%;">Skip</th>
+          <th>Evidence / Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>TypeScript Type-Check</td><td><code>npm run lint</code> (<code>tsc --noEmit</code>)</td><td class="center">Pass</td><td class="center">0</td><td class="center">0</td><td>Zero errors</td></tr>
+        <tr><td>Production Build</td><td><code>vite build</code></td><td class="center">Pass</td><td class="center">0</td><td class="center">0</td><td>Clean build</td></tr>
+        <tr><td>Firestore Rules Lint</td><td><code>npx eslint firestore.rules</code></td><td class="center">Pass</td><td class="center">0</td><td class="center">0</td><td>Zero lint errors</td></tr>
+        <tr><td>Unit Tests (Vitest)</td><td><code>npm run test:unit</code></td><td class="center"><strong>42</strong></td><td class="center">0</td><td class="center">0</td><td>3 files in <code>src/__tests__/</code></td></tr>
+        <tr><td>API Tests (Zod 4)</td><td><code>--project=api</code></td><td class="center"><strong>28</strong></td><td class="center">0</td><td class="center">0</td><td>Contracts, injection &amp; rate limit</td></tr>
+        <tr><td>Security Tests</td><td><code>--project=security</code></td><td class="center"><strong>5</strong></td><td class="center">0</td><td class="center">0</td><td>Headers, traversal, XSS &amp; LLM</td></tr>
+        <tr><td>Desktop E2E</td><td><code>--project=chromium</code></td><td class="center"><strong>15</strong></td><td class="center">0</td><td class="center">2</td><td>2 mobile-only specs skipped</td></tr>
+        <tr><td>Mobile E2E (Pixel 7)</td><td><code>--project=mobile-chrome</code></td><td class="center"><strong>17</strong></td><td class="center">0</td><td class="center">0</td><td>Overflow &amp; touch usability</td></tr>
+        <tr><td>Performance (CWV)</td><td><code>--project=performance</code></td><td class="center">0</td><td class="center"><strong>1</strong></td><td class="center">0</td><td><code>networkidle</code> timeout (see below)</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <strong>Confirmed open finding — Performance test timeout:</strong> <code>e2e/tests/performance/web-vitals.spec.ts</code> timed out waiting for <code>waitForLoadState('networkidle')</code> (30s) because real-time Firestore <code>onSnapshot</code> listeners keep a streaming connection open on <code>/</code>. <em>Recommended fix:</em> wait for <code>load</code> plus a short LCP/CLS observation window instead of <code>networkidle</code>.
+    </div>
+
+    <h2>7. Before vs. After Comparison</h2>
+    <table>
+      <thead>
+        <tr><th style="width: 48%;">Before (Initial Draft)</th><th style="width: 52%;">After (Verified &amp; Expanded Plan)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>6 general testing areas</td><td>9 structured, role-mapped testing areas</td></tr>
+        <tr><td>Database testing not separately listed</td><td>Dedicated <strong>Firebase Firestore</strong> rules &amp; isolation area added</td></tr>
+        <tr><td>Payment testing not separately listed</td><td>Dedicated COD / UPI / Card / Online Payment checks added</td></tr>
+        <tr><td>Accessibility testing not included</td><td>Dedicated keyboard, ARIA &amp; contrast tracking added</td></tr>
+        <tr><td>Tool vs. Agent Skill distinction unclear</td><td>Explicit separation between tools and <code>SKILL.md</code> guides</td></tr>
+        <tr><td>No verified test evidence recorded</td><td>Live 27 Dec 2026 execution counts &amp; open finding recorded</td></tr>
+      </tbody>
+    </table>
+
+    <h2>8. GitHub Actions QA Pipeline (<code>.github/workflows/qa-pipeline.yml</code>)</h2>
+    <div class="grid-2">
+      <div class="card"><strong>unit-and-typecheck:</strong> Node.js 22, <code>npm run lint</code>, <code>npm run test:coverage</code>, <code>npm run build</code>; uploads <code>coverage/</code> artifact.</div>
+      <div class="card"><strong>playwright-e2e-api-security:</strong> Installs Chromium, starts <code>server.ts</code>, runs all 5 Playwright projects; uploads report &amp; traces.</div>
+      <div class="card"><strong>security-scans:</strong> TruffleHog secrets scan, OSV-Scanner (<code>bun.lock</code>), Semgrep (<code>p/owasp-top-ten</code>), and Syft SBOM (<code>sbom.spdx.json</code>).</div>
+      <div class="card"><strong>performance-k6:</strong> Uses <code>grafana/setup-k6-action@v1</code> to run <code>load-tests/api-load.js</code> and <code>api-spike.js</code> in CI.</div>
+    </div>
+
+    <h2>9. Skill Verification &amp; Expected Benefits</h2>
+    <ul>
+      <li><strong>Verify Agent Skills:</strong> Confirm a real <code>SKILL.md</code> exists and matches Grama Mart's stack before adopting any GitHub skill repository.</li>
+      <li><strong>Honest status tracking:</strong> Never mark CI-only checks (Semgrep, k6) or planned suites (Firestore emulator tests, sandbox payment tests, automated accessibility scans) as locally passed until executed.</li>
+      <li><strong>Expected benefits:</strong> Earlier defect detection across Customer/Shopkeeper/Admin flows, verified API/security boundaries, isolated multi-shop data rules, safer sandbox payment verification, and improved accessibility across devices.</li>
+    </ul>
+
+    <h2>10. Conclusion</h2>
+    <p>Grama Mart now has a verified, editable, and print-ready 9-area testing improvement document aligned strictly to the live <strong>React 19, Vite 8, TypeScript, Tailwind CSS v4, Express 4, Firebase Firestore &amp; Auth, Gemini Interactions API, Playwright + Zod 4, and Vitest</strong> repository. Open follow-ups are clearly documented: updating the <code>networkidle</code> wait in <code>web-vitals.spec.ts</code>, running CI-only Semgrep/k6 workflows, and adding Firestore emulator, sandbox payment, and automated accessibility suites.</p>
+
+    <div class="footer">Grama Mart | Verified Before &amp; After Testing Skills Report | Page 2 of 2</div>
+  </section>
+</body>
+</html>

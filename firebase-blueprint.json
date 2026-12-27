@@ -1,0 +1,244 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated Grama Mart user profile and assigned role.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 24 },
+        "address": { "type": "string", "maxLength": 300 },
+        "role": { "type": "string", "enum": ["customer", "shopkeeper", "admin"] },
+        "shopId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "email", "role", "createdAt", "updatedAt"]
+    },
+    "Address": {
+      "title": "Address",
+      "description": "Customer saved delivery address.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "label": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "houseNo": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "locality": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "city": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "district": { "type": "string", "maxLength": 80 },
+        "state": { "type": "string", "maxLength": 80 },
+        "pinCode": { "type": "string", "minLength": 4, "maxLength": 12 },
+        "instructions": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "label", "houseNo", "locality", "city", "pinCode", "createdAt", "updatedAt"]
+    },
+    "WishlistItem": {
+      "title": "WishlistItem",
+      "description": "Product saved to a customer wishlist.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "price": { "type": "number" },
+        "mrp": { "type": "number" },
+        "unit": { "type": "string", "maxLength": 40 },
+        "image": { "type": "string", "maxLength": 500 },
+        "shopId": { "type": "string", "maxLength": 128 },
+        "shopName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "productId", "name", "price", "mrp", "createdAt"]
+    },
+    "CartItem": {
+      "title": "CartItem",
+      "description": "Customer cart line item synced across sessions.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "qty": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "productId", "qty", "updatedAt"]
+    },
+    "Shop": {
+      "title": "Shop",
+      "description": "Local grocery shop profile and Google Maps coordinates.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "ownerName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "phone": { "type": "string", "maxLength": 24 },
+        "area": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "address": { "type": "string", "minLength": 1, "maxLength": 260 },
+        "city": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "district": { "type": "string", "maxLength": 80 },
+        "state": { "type": "string", "maxLength": 80 },
+        "pinCode": { "type": "string", "maxLength": 12 },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "maxDeliveryRadiusKm": { "type": "number" },
+        "deliveryTime": { "type": "string", "maxLength": 40 },
+        "hours": { "type": "string", "maxLength": 60 },
+        "rating": { "type": "number" },
+        "image": { "type": "string", "maxLength": 500 },
+        "isOpen": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["Approved", "Pending"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "name", "ownerName", "area", "address", "city", "lat", "lng", "isOpen", "status", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Shop inventory product synced in real time to customers.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "shopId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "shopName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "brand": { "type": "string", "maxLength": 80 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "section": { "type": "string", "maxLength": 80 },
+        "price": { "type": "number" },
+        "mrp": { "type": "number" },
+        "unit": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "stockQty": { "type": "number" },
+        "stock": { "type": "boolean" },
+        "deliveryMins": { "type": "number" },
+        "soldCount": { "type": "number" },
+        "rating": { "type": "number" },
+        "image": { "type": "string", "maxLength": 500 },
+        "description": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "shopId", "ownerId", "shopName", "name", "category", "price", "mrp", "unit", "stockQty", "stock", "createdAt", "updatedAt"]
+    },
+    "Offer": {
+      "title": "Offer",
+      "description": "Discount coupon or shopkeeper special offer.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "shopId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "shopName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "code": { "type": "string", "minLength": 2, "maxLength": 24 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "desc": { "type": "string", "maxLength": 240 },
+        "category": { "type": "string", "maxLength": 60 },
+        "discountPct": { "type": "number" },
+        "minOrder": { "type": "number" },
+        "validTill": { "type": "string", "maxLength": 20 },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "shopId", "ownerId", "shopName", "code", "title", "discountPct", "minOrder", "validTill", "active", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer grocery order tracked in real time across portals.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "customerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "customerPhone": { "type": "string", "maxLength": 24 },
+        "deliveryAddress": { "type": "string", "minLength": 1, "maxLength": 320 },
+        "shopId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "shopOwnerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "shopName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "items": { "type": "array" },
+        "itemsSummary": { "type": "string", "maxLength": 500 },
+        "itemCount": { "type": "number" },
+        "subtotal": { "type": "number" },
+        "couponCode": { "type": "string", "maxLength": 24 },
+        "couponDiscount": { "type": "number" },
+        "deliveryFee": { "type": "number" },
+        "handlingFee": { "type": "number" },
+        "total": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["Cash on Delivery", "UPI", "Card", "Online Payment"] },
+        "paymentStatus": { "type": "string", "enum": ["Pending", "Paid"] },
+        "status": { "type": "string", "enum": ["Pending", "Accepted", "Packed", "Ready for Pickup", "Out for Delivery", "Delivered", "Rejected"] },
+        "rejectionReason": { "type": "string", "maxLength": 200 },
+        "distanceKm": { "type": "number" },
+        "dateLabel": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "customerId", "customerName", "deliveryAddress", "shopId", "shopOwnerId", "shopName", "items", "itemsSummary", "itemCount", "subtotal", "couponDiscount", "deliveryFee", "handlingFee", "total", "paymentMethod", "paymentStatus", "status", "createdAt", "updatedAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Customer product rating and review.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "productName": { "type": "string", "maxLength": 140 },
+        "shopId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "shopOwnerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "customerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "productId", "shopId", "shopOwnerId", "customerId", "customerName", "rating", "comment", "createdAt"]
+    },
+    "ShopMessage": {
+      "title": "ShopMessage",
+      "description": "Direct inquiry message between customer and shopkeeper.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "customerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "customerPhone": { "type": "string", "maxLength": 24 },
+        "shopId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "shopOwnerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "shopName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "reply": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["Open", "Replied"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "customerId", "customerName", "shopId", "shopOwnerId", "shopName", "message", "status", "createdAt", "updatedAt"]
+    },
+    "AdminMarker": {
+      "title": "AdminMarker",
+      "description": "Trusted admin role marker document.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 160 },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["grantedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "#/entities/UserProfile" }, "description": "Private user profiles and roles (owner/admin only)." },
+    "/users/{userId}/addresses/{addressId}": { "schema": { "$ref": "#/entities/Address" }, "description": "Customer delivery addresses (owner/admin only)." },
+    "/users/{userId}/wishlist/{productId}": { "schema": { "$ref": "#/entities/WishlistItem" }, "description": "Customer wishlist items (owner only)." },
+    "/users/{userId}/cart/{productId}": { "schema": { "$ref": "#/entities/CartItem" }, "description": "Customer cart items (owner only)." },
+    "/admins/{userId}": { "schema": { "$ref": "#/entities/AdminMarker" }, "description": "Trusted admin privilege documents." },
+    "/shops/{shopId}": { "schema": { "$ref": "#/entities/Shop" }, "description": "Public grocery store directory with ownerId and Google Maps coordinates." },
+    "/products/{productId}": { "schema": { "$ref": "#/entities/Product" }, "description": "Public real-time grocery catalog linked to shopId and ownerId." },
+    "/offers/{offerId}": { "schema": { "$ref": "#/entities/Offer" }, "description": "Public store offers and coupons." },
+    "/orders/{orderId}": { "schema": { "$ref": "#/entities/Order" }, "description": "Customer orders isolated strictly to customerId, shopOwnerId, and admin." },
+    "/reviews/{reviewId}": { "schema": { "$ref": "#/entities/Review" }, "description": "Public customer ratings and reviews." },
+    "/messages/{messageId}": { "schema": { "$ref": "#/entities/ShopMessage" }, "description": "Customer-to-shopkeeper contact messages isolated strictly to participants and admin." }
+  }
+}

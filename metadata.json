@@ -1,0 +1,6 @@
+{
+  "name": "Grama Mart",
+  "description": "Local grocery marketplace connecting customers with neighborhood stores across multiple languages and locations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

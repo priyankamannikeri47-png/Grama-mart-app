@@ -1,0 +1,107 @@
+name: Grama Mart QA & Security Pipeline
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  unit-and-typecheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run test:coverage
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coverage-report
+          path: coverage/
+
+  playwright-e2e-api-security:
+    runs-on: ubuntu-latest
+    needs: unit-and-typecheck
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Run API contract, Security, and E2E suites
+        env:
+          CI: 'true'
+          BASE_URL: http://localhost:3000
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          NODE_ENV=production node server.ts &
+          SERVER_PID=$!
+          npx wait-on http://localhost:3000/api/health
+          npx playwright test --project=api --project=security --project=chromium --project=mobile-chrome --project=performance
+          STATUS=$?
+          kill $SERVER_PID || true
+          exit $STATUS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-results
+          path: |
+            test-results/
+            playwright-report/
+
+  security-scans:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Secret scanning (TruffleHog)
+        uses: trufflesecurity/trufflehog@main
+        with:
+          extra_args: --only-verified
+      - name: Dependency scan (OSV-Scanner)
+        uses: google/osv-scanner-action/osv-scanner-action@v2
+        with:
+          scan-args: |-
+            --lockfile=./bun.lock
+      - name: SAST (Semgrep OWASP Top 10)
+        uses: semgrep/semgrep-action@v1
+        with:
+          config: p/owasp-top-ten
+      - name: Generate SBOM (Syft)
+        uses: anchore/sbom-action@v0
+        with:
+          format: spdx-json
+          artifact-name: sbom.spdx.json
+
+  performance-k6:
+    runs-on: ubuntu-latest
+    needs: unit-and-typecheck
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: grafana/setup-k6-action@v1
+      - run: npm ci && npm run build
+      - name: Run k6 baseline and spike recovery tests
+        run: |
+          NODE_ENV=production node server.ts &
+          SERVER_PID=$!
+          sleep 3
+          k6 run --summary-mode=disabled load-tests/api-load.js
+          k6 run --summary-mode=disabled load-tests/api-spike.js
+          STATUS=$?
+          kill $SERVER_PID || true
+          exit $STATUS

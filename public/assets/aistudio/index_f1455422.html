@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Grama Mart connects local customers with nearby grocery stores.">
+  <title>Grama Mart | Local Grocery Marketplace</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Grama Mart home"><span class="brand-mark">G</span><span>Grama <b>Mart</b><small>Fresh from nearby stores</small></span></a>
+    <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button>
+    <nav class="top-nav" id="topNav">
+      <a href="#home">Home</a><a href="#categories">Categories</a><a href="#shops">Nearby Shops</a><a href="#offers">Offers</a>
+    </nav>
+    <div class="header-tools">
+      <label class="location-control">📍 <select id="locationSelect" aria-label="Select location"><option value="Belagavi">Belagavi</option><option value="Bengaluru">Bengaluru</option><option value="Dharwad">Dharwad</option><option value="Hubballi">Hubballi</option><option value="Other">Other location</option></select></label>
+      <select id="languageSelect" aria-label="Select language"><option value="en">English</option><option value="kn">ಕನ್ನಡ</option><option value="hi">हिन्दी</option></select>
+      <button class="icon-button" title="Notifications" aria-label="Notifications">🔔</button>
+      <button class="primary small" id="loginOpen">Login</button>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="side-heading">MY GRAMA MART</div>
+      <a href="#account">👤 My Account</a><a href="#wishlist">♡ My Wishlist</a><a href="#cart">🛒 My Cart <span class="count" id="cartCount">0</span></a>
+      <a href="#shops">🏪 Nearby Shops</a><a href="#categories">🥬 Grocery Categories</a><a href="#offers">🏷️ Special Offers</a>
+      <a href="#support">💬 Help & Support</a><a href="#reviews">⭐ Ratings & Reviews</a>
+      <div class="side-heading admin-heading">PORTALS</div>
+      <button class="side-action" data-view="customer">Customer Home</button>
+      <button class="side-action" data-view="shopkeeper">Shopkeeper Portal</button>
+      <button class="side-action" data-view="admin">Admin Dashboard</button>
+      <button class="side-action logout" id="logoutBtn">↪ Logout</button>
+      <p class="sidebar-note">A local marketplace for your everyday needs.</p>
+    </aside>
+
+    <main id="mainContent">
+      <section class="hero" id="home">
+        <div class="hero-copy"><span class="eyebrow">YOUR NEIGHBOURHOOD GROCERY MARKET</span>
+          <h1 id="heroTitle">Fresh groceries.<br><em>Closer to home.</em></h1>
+          <p id="heroText">Discover products and compare availability from grocery stores around your selected location.</p>
+          <div class="searchbar"><input id="searchInput" type="search" placeholder="Search rice, milk, vegetables..." aria-label="Search products"><button class="primary" id="searchBtn">Search</button></div>
+          <p class="location-line">📍 Showing local demo results for <strong id="locationLabel">Belagavi</strong></p>
+        </div>
+        <div class="hero-art" aria-hidden="true"><div class="sun"></div><div class="basket">🧺</div><span class="floating f1">🥦</span><span class="floating f2">🍅</span><span class="floating f3">🥕</span></div>
+      </section>
+
+      <section class="quick-strip">
+        <div><span>📍</span><b>Local discovery</b><small>Explore stores near you</small></div>
+        <div><span>🛍️</span><b>Multiple stores</b><small>Choice in one place</small></div>
+        <div><span>📦</span><b>Stock updates</b><small>Availability from shops</small></div>
+      </section>
+
+      <section class="section" id="categories"><div class="section-head"><div><span class="eyebrow">SHOP BY NEED</span><h2>Explore categories</h2></div><a href="#products">View all products →</a></div><div class="category-grid" id="categoryGrid"></div></section>
+      <section class="section" id="shops"><div class="section-head"><div><span class="eyebrow">AROUND YOUR AREA</span><h2>Nearby grocery shops</h2></div><span class="muted">Sample shops · location selector</span></div><div class="shop-grid" id="shopGrid"></div></section>
+      <section class="section" id="offers"><div class="offer-banner"><div><span class="eyebrow">LOCAL SAVINGS</span><h2>Good deals from neighbourhood stores</h2><p>Look out for shop-specific offers and updated prices.</p></div><span class="offer-emoji">🏷️</span></div></section>
+      <section class="section" id="products"><div class="section-head"><div><span class="eyebrow">FRESH PICKS</span><h2>Available products near you</h2></div><select id="stockFilter" aria-label="Filter stock"><option value="all">All products</option><option value="in">In stock</option><option value="out">Out of stock</option></select></div><div class="product-grid" id="productGrid"></div></section>
+      <section class="section split-section" id="reviews"><div><span class="eyebrow">COMMUNITY VOICES</span><h2>What customers say</h2><p class="quote">“It is helpful to check which nearby shop has the items before going out.”</p><small>— Sample customer feedback</small></div><div class="support-card" id="support"><h3>Need a hand?</h3><p>Questions about orders, stores or products?</p><a class="primary link-button" href="mailto:support@gramamart.example">Contact support</a></div></section>
+      <section class="section" id="account"><div class="section-head"><div><span class="eyebrow">YOUR SPACE</span><h2>Account & registrations</h2></div></div><div class="registration-grid"><article class="mini-card"><h3>Customer registration</h3><p>Create an account to save favourites and manage your cart.</p><button class="primary" data-register="customer">Register as customer</button></article><article class="mini-card"><h3>Shopkeeper registration</h3><p>Apply to list your store and manage products and stock.</p><button class="primary" data-register="shopkeeper">Register your shop</button></article></div></section>
+    </main>
+  </div>
+
+  <footer><div class="footer-brand">Grama <b>Mart</b></div><div><a href="#home">Home</a><a href="#categories">Categories</a><a href="#cart">My Cart</a><a href="#support">Help</a></div><small>© 2026 Grama Mart · Supporting local stores</small></footer>
+
+  <dialog id="authDialog">
+    <form method="dialog" class="dialog-card" id="authForm">
+      <button class="dialog-close" value="cancel" aria-label="Close">×</button>
+      <span class="eyebrow">WELCOME TO GRAMA MART</span><h2 id="authTitle">Login</h2>
+      <label>Your name<input id="authName" placeholder="Enter your name" required></label>
+      <label>Mobile number or email<input id="authContact" placeholder="Enter mobile or email" required></label>
+      <label id="roleLabel">Continue as<select id="authRole"><option value="customer">Customer</option><option value="shopkeeper">Shopkeeper</option><option value="admin">Admin</option></select></label>
+      <p class="muted tiny" id="authHint">Prototype only: this form does not verify identity or create a secure account.</p>
+      <button class="primary full" id="authSubmit" value="default">Continue to portal</button>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
